@@ -2,7 +2,7 @@
 
 Protótipo de agente único baseado em LLM para apoiar o planejamento de contratações públicas. Recebe uma demanda, pesquisa materiais e preços públicos, consulta documentos externos e produz uma prévia ou minuta de Estudo Técnico Preliminar (ETP) e/ou Termo de Referência (TR).
 
-Este README descreve **`Agente_ETP_TR_Chroma_Secrets.ipynb`**. O outro notebook anexado, `Agent_one_ETP_TR_CATMAT(1).ipynb`, é uma versão relacionada cuja indexação usa TF-IDF em memória. As instruções sobre ChromaDB e embeddings deste documento se aplicam à versão Chroma.
+Este README descreve **`Agent_one_ETP_TR_CATMAT.ipynb`** é uma versão relacionada cuja indexação usa TF-IDF em memória. As instruções sobre ChromaDB e embeddings deste documento se aplicam à versão Chroma.
 
 > As peças são sugestões para revisão. O agente não substitui a pesquisa de preços formal, a conferência dos fatos, a avaliação técnica ou a análise jurídica do órgão.
 
@@ -24,7 +24,7 @@ O notebook utiliza um único agente que toma decisões em um ciclo inspirado em 
 
 ## Requisitos
 
-- Google Colab com Python 3. O notebook também prevê uso local em Jupyter ou VS Code.
+- Google Colab com Python 3 com versão de execução 2026.01. O notebook também prevê uso local em Jupyter e VS Code, utilizando LMStudio com modelos locais como qwen/qwen3.5-9b, qwen3-vl-8b-instruct, google/gemma-4-12b-qat (Testado com GPU NVIDIA RTX PRO 1000 Blackwell Generation Laptop com 8GB VRAM).
 - Internet para instalar bibliotecas, baixar o modelo de embeddings na primeira execução e acessar as fontes e APIs externas selecionadas.
 - Uma chave do provedor LLM escolhido para a execução remota. O LM Studio pode ser usado localmente com servidor próprio.
 - Documentos externos pertinentes. Os documentos do índice são baixados ou enviados pelo usuário.
@@ -33,7 +33,7 @@ As dependências são instaladas na primeira célula. Entre elas estão ChromaDB
 
 ## Executar no Google Colab
 
-1. Abra `Agente_ETP_TR_Chroma_Secrets.ipynb` no Colab.
+1. Abra `Agent_one_ETP_TR_CATMAT.ipynb` no Colab.
 2. Em **Secrets**, cadastre e autorize a chave do provedor remoto que deseja usar.
 3. Execute as células em ordem. Na seção de importação, escolha as fontes e envie os documentos necessários.
 4. Na indexação, responda **S** ou **N** à pergunta sobre OCR.
@@ -79,7 +79,7 @@ A pasta-base é `BASE/documentos/etp_tr`, com as seguintes categorias.
 
 | Categoria | Conteúdo esperado |
 |---|---|
-| `modelos_branco` | Formulários vazios de ETP e TR |
+| `modelos_branco` | Formulários modelos de ETP e TR |
 | `modelos_oficiais` | Modelos publicados por órgãos oficiais |
 | `modelos_preenchidos` | ETP e TR anteriores autorizados para consulta |
 | `leis_normas` | Leis, regulamentos e instruções aplicáveis |
